@@ -24,11 +24,14 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: 12266719
+          accept-android-sdk-licenses: false
 
-      - name: Install Android components and accept licenses
+      - name: Accept Android licenses
         run: |
-          yes | sdkmanager --licenses || true
+          yes | sdkmanager --licenses
 
+      - name: Install Android components
+        run: |
           sdkmanager --install \
             "platforms;android-36" \
             "build-tools;36.0.0" \
