@@ -20,12 +20,13 @@ jobs:
           distribution: zulu
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Accept Android licenses
         run: |
-          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-          set +o pipefail
-          yes | sdkmanager --licenses
           set -o pipefail
+          yes | sdkmanager --licenses
 
       - name: Install Android components
         run: |
