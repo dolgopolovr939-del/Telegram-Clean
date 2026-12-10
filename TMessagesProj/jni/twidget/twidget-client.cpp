@@ -1,4 +1,3 @@
-
 // What the client process needs of the widget engine's code, so the client never loads libtwidget.so: that library,
 // the JavaScript engine and the renderer, is mapped only into the isolated engine process (WidgetEngineService) and the
 // debug runners' in-process engine. Two pieces, neither of which reads widget code: widget-sandbox's gesture policy and
